@@ -46,7 +46,7 @@ Ask in plain words, for example:
 - "Cost this recipe. It makes 8 plates, and I pay 28 dollars for 5 lb of ground beef."
 - "What tax and permit deadlines does my Texas restaurant have coming up?"
 
-## Tools (21, all read-only)
+## Tools (22, all read-only)
 
 **Profit check**
 - `restaurantdoctor_get_questions`: the 12 questions and the answer values each accepts, worded for the restaurant's country.
@@ -71,6 +71,9 @@ Ask in plain words, for example:
 - `restaurantdoctor_cash_out`: one drawer's nightly cash close.
 - `restaurantdoctor_tip_out`: a server's tip-out, or a tip pool shared by hours and points.
 - `restaurantdoctor_par_levels`: par levels and what to order for up to 50 items.
+
+**Guided consult**
+- `restaurantdoctor_prime_cost_consult`: walks an owner through "Fix my prime cost", one question at a time: send the answers so far and get the next question, check, result or finding, with the fix it names and its sources. No dish names.
 
 **Website and deadlines**
 - `restaurantdoctor_check_website`: checks a restaurant's own website (secure, made for phones, a readable menu, online ordering, Google's phone speed test) and says what to fix first.
