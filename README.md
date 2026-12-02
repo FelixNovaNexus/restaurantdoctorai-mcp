@@ -1,5 +1,7 @@
 # RestaurantDoctorAI MCP server
 
+[![mcptry](https://mcptry.com/badge/com.restaurantdoctorai/profit-check)](https://mcptry.com/servers/com.restaurantdoctorai/profit-check)
+
 A free, read-only remote MCP server for independent restaurant owners. It runs RestaurantDoctorAI's 12-question profit check, costs recipes, works out the website's free restaurant calculators from the owner's own figures, checks a restaurant's website, lists US tax and permit deadlines, and searches a sourced library of guides. Every answer links back to the same page on [restaurantdoctorai.com](https://restaurantdoctorai.com), where the owner can check it.
 
 - **Endpoint:** `https://restaurantdoctorai.com/api/mcp`
@@ -46,11 +48,11 @@ Ask in plain words, for example:
 - "Cost this recipe. It makes 8 plates, and I pay 28 dollars for 5 lb of ground beef."
 - "What tax and permit deadlines does my Texas restaurant have coming up?"
 
-## Tools (22, all read-only)
+## Tools (26, all read-only)
 
 **Profit check**
 - `restaurantdoctor_get_questions`: the 12 questions and the answer values each accepts, worded for the restaurant's country.
-- `restaurantdoctor_run_free_check`: scores the 12 answers against RestaurantDoctorAI's targets for the type of restaurant: the grade, grades by area, the estimated profit leak a month and a year, the biggest leak and the first fix, with a link to the same result on the website.
+- `restaurantdoctor_run_free_check`: scores the 12 answers against RestaurantDoctorAI's targets for the type of restaurant: the grade, grades by area, the estimated money lost to avoidable costs a month and a year, the costliest issue or biggest opportunity and the first fix, with a link to the same result on the website.
 
 **Recipe costing**
 - `restaurantdoctor_cost_recipe`: costs a recipe's ingredient lines as a draft in US dollars, weighed with USDA data and priced with the owner's prices or dated US public prices, with a link to check it on the website.
@@ -75,6 +77,12 @@ Ask in plain words, for example:
 **Guided consult**
 - `restaurantdoctor_prime_cost_consult`: walks an owner through "Fix my prime cost", one question at a time: send the answers so far and get the next question, check, result or finding, with the fix it names and its sources. No dish names.
 
+**Kitchen, invoices and exact math**
+- `restaurantdoctor_walk_checklist`: a daily kitchen walk self-check for the walk-in cooler and the prep line, each item with the rule in plain words and the FDA Food Code sections it comes from. A self-check, not an inspection.
+- `restaurantdoctor_invoice_check`: checks the arithmetic on a supplier's invoice from its lines as read and, given earlier prices from the same supplier, each price change and what it adds up to.
+- `restaurantdoctor_calculate`: works out arithmetic exactly from the figures sent, so an assistant never does a sum in its head.
+- `restaurantdoctor_prime_and_variance`: prime cost for one period and the gap between actual and theoretical food cost.
+
 **Website and deadlines**
 - `restaurantdoctor_check_website`: checks a restaurant's own website (secure, made for phones, a readable menu, online ordering, Google's phone speed test) and says what to fix first.
 - `restaurantdoctor_deadlines`: a US restaurant's coming federal and state tax, payroll, license and permit dates, each with its rule and official source.
@@ -83,6 +91,10 @@ Ask in plain words, for example:
 - `restaurantdoctor_search_knowledge`: searches RestaurantDoctorAI's guides, blog posts, step-by-step fixes, targets, sourced facts and how-tos, returning passages with their links and sources.
 - `restaurantdoctor_list_knowledge`: lists the library's entries by kind.
 - `restaurantdoctor_read_knowledge`: reads one entry in full, in parts for a long one.
+
+## Offline, as a skill
+
+The same tools, except the website check, also come as a skill for assistants that run skills, such as Claude Code: one program that runs on your own computer with Node 18 or later, with no internet, no account and nothing sent to RestaurantDoctorAI. It's a one-time purchase on MCP Market: [Restaurant Doctor on MCP Market](https://mcpmarket.com/tools/skills/mp-restaurant-doctor-537e5203).
 
 ## Privacy
 
